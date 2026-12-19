@@ -1,0 +1,12 @@
+{
+  "entity": {
+    "geo_location": {
+      "quake": { "default": "mdi:pulse" }
+    },
+    "sensor": {
+      "australia_7d": { "default": "mdi:map-marker-multiple" },
+      "nearby": { "default": "mdi:map-marker-radius" },
+      "latest": { "default": "mdi:waveform" }
+    }
+  }
+}

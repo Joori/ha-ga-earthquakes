@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Geoscience Australia Earthquakes",
+        "description": "Pick the spot to measure distances from. Data: © Commonwealth of Australia (Geoscience Australia), CC BY 4.0.",
+        "data": {
+          "location": "Location",
+          "radius": "Radius",
+          "min_magnitude": "Minimum magnitude"
+        },
+        "data_description": {
+          "location": "Starts on your Home zone. Drag the pin to choose another place.",
+          "radius": "Only quakes within this distance count as nearby, show on the map and fire alerts.",
+          "min_magnitude": "Smaller quakes are left out of the nearby count, the map and alerts."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This location is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Earthquake filters",
+        "data": {
+          "radius": "Radius",
+          "min_magnitude": "Minimum magnitude"
+        },
+        "data_description": {
+          "radius": "Only quakes within this distance count as nearby, show on the map and fire alerts.",
+          "min_magnitude": "Smaller quakes are left out of the nearby count, the map and alerts."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "australia_7d": {
+        "name": "Australia 7d",
+        "unit_of_measurement": "quakes"
+      },
+      "nearby": {
+        "name": "Nearby",
+        "unit_of_measurement": "quakes",
+        "state_attributes": {
+          "radius_km": { "name": "Radius (km)" },
+          "min_magnitude": { "name": "Minimum magnitude" }
+        }
+      },
+      "latest": {
+        "name": "Latest",
+        "state_attributes": {
+          "event_id": { "name": "Event ID" },
+          "place": { "name": "Place" },
+          "time": { "name": "Time" },
+          "magnitude_type": { "name": "Magnitude type" },
+          "depth_km": { "name": "Depth (km)" },
+          "distance_km": { "name": "Distance (km)" },
+          "felt_reports": { "name": "Felt reports" }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "fetch_failed": {
+      "message": "Could not fetch the Geoscience Australia earthquake feed: {error}"
+    },
+    "invalid_response": {
+      "message": "The Geoscience Australia earthquake feed returned data that could not be read."
+    }
+  }
+}
